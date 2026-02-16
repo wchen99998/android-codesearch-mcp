@@ -1,0 +1,19 @@
+[project]
+name = "androidcodesearchmcp"
+version = "0.1.0"
+description = "MCP server for searching and browsing AOSP source code via cs.android.com"
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.28.1",
+    "mcp[cli]>=1.26.0",
+]
+
+[project.scripts]
+androidcodesearchmcp = "androidcodesearchmcp.server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/androidcodesearchmcp"]
