@@ -199,12 +199,28 @@ The server communicates over **stdio** (stdin/stdout JSON-RPC), so it will appea
 
 Add to `~/.claude.json`:
 
+**Linux / macOS:**
+
 ```json
 {
   "mcpServers": {
     "androidcodesearch": {
       "type": "stdio",
-      "command": "/absolute/path/to/.venv/Scripts/androidcodesearchmcp.exe",
+      "command": "/absolute/path/to/.venv/bin/androidcodesearchmcp",
+      "args": []
+    }
+  }
+}
+```
+
+**Windows:**
+
+```json
+{
+  "mcpServers": {
+    "androidcodesearch": {
+      "type": "stdio",
+      "command": "C:\\absolute\\path\\to\\.venv\\Scripts\\androidcodesearchmcp.exe",
       "args": []
     }
   }
@@ -217,11 +233,30 @@ Or add to `.mcp.json` in the project root for project-scoped access.
 
 Add to `claude_desktop_config.json`:
 
+- **macOS:** `~/Library/Application Support/Claude/claude_desktop_config.json`
+- **Linux:** `~/.config/Claude/claude_desktop_config.json`
+- **Windows:** `%APPDATA%\Claude\claude_desktop_config.json`
+
+**Linux / macOS:**
+
 ```json
 {
   "mcpServers": {
     "androidcodesearch": {
-      "command": "/absolute/path/to/.venv/Scripts/androidcodesearchmcp.exe",
+      "command": "/absolute/path/to/.venv/bin/androidcodesearchmcp",
+      "args": []
+    }
+  }
+}
+```
+
+**Windows:**
+
+```json
+{
+  "mcpServers": {
+    "androidcodesearch": {
+      "command": "C:\\absolute\\path\\to\\.venv\\Scripts\\androidcodesearchmcp.exe",
       "args": []
     }
   }
